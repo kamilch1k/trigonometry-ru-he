@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Введение в тригонометрию · מבוא לטריגונומטריה</title>
+<style>
+:root{color-scheme:light;--ink:#182132;--mute:#475569;--line:#dce3ed;--blue:#2457ce;--green:#087a4c;--red:#d82838;--amber:#a85700;font:16px/1.56 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--ink)}main{max-width:840px;margin:auto;padding:24px 16px 64px}header{padding:18px 3px 20px}h1{font-size:clamp(1.9rem,6vw,3.25rem);line-height:1.12;letter-spacing:-.035em;margin:.4em 0 .2em}h1 span{display:block;font-size:.66em;letter-spacing:0;margin-top:.24em}h2{line-height:1.22;margin:0 0 16px}h2 span{display:inline-block;font-size:.85em;color:var(--mute)}p{margin:.6em 0}.he{margin:.25em 0 .85em;color:var(--mute)}.he,[lang=he]{letter-spacing:normal}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}nav a,button{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--blue);font:inherit;text-decoration:none;cursor:pointer}nav a:hover,button:hover,button[aria-pressed=true]{background:#e8efff}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:18px;padding:clamp(14px,4vw,28px);scroll-margin-top:12px}.formula{padding:10px 12px;background:#eef3fb;border-radius:8px;text-align:center;font-size:clamp(1rem,4vw,1.25rem);font-weight:650;margin:12px 0}.math{direction:ltr;unicode-bidi:isolate}.diagram{display:block;width:100%;max-width:590px;margin:0 auto;aspect-ratio:1}.triangle{display:block;width:100%;max-width:350px;margin:auto}.controls{max-width:590px;margin:auto}.angle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650}.angle-row output{color:var(--amber);font-variant-numeric:tabular-nums}input[type=range]{margin:10px 0;width:100%;accent-color:var(--amber);cursor:pointer}.presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.presets button{padding:5px 9px}.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.readout output{background:#eef3fb;text-align:center;border-radius:8px;padding:7px 4px;font-size:clamp(.9rem,4vw,1.15rem);font-variant-numeric:tabular-nums;font-weight:650}.cos{color:var(--blue)}.sin{color:var(--green)}.subtle{font-size:.92rem;color:var(--mute)}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:center}th,td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}thead{background:#eef3fb}li{padding:4px 0}li .he{margin:0}details{margin:12px 0 0;padding:10px 13px;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;color:var(--blue);font-weight:650}
+.exercises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.exercise{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.exercise h4,.exercise p{margin:3px 0}.exercise svg{display:block;width:100%;max-width:235px;margin:auto}.sign-buttons{display:flex;align-items:center;justify-content:center;gap:4px}.sign-buttons output{min-width:1em;font-weight:bold}.point-value{display:block;text-align:center;font-variant-numeric:tabular-nums}.answer-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}@media(max-width:560px){.exercises{grid-template-columns:repeat(2,minmax(0,1fr))}.sign-buttons button{padding:4px 8px}}</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Введение в тригонометрию <span lang="he" dir="rtl">מבוא לטריגונומטריה</span></h1>
+<p>От теоремы Пифагора и прямоугольных треугольников к тригонометрической окружности.</p>
+<p class="he" lang="he" dir="rtl">ממשפט פיתגורס ומשולשים ישרי זווית אל מעגל היחידה.</p>
+<nav aria-label="Разделы урока">
+<a href="#pythagoras">Теорема Пифагора</a><a href="#circle">Окружность · <bdi lang="he">מעגל היחידה</bdi></a><a href="#practice">Задачи · <bdi lang="he">תרגילים</bdi></a>
+</nav>
+</header>
+<section id="pythagoras">
+<h2>1. Теорема Пифагора <span lang="he" dir="rtl">משפט פיתגורס</span></h2>
+<p>В прямоугольном треугольнике сумма квадратов катетов равна квадрату гипотенузы.</p>
+<p class="he" lang="he" dir="rtl">במשולש ישר זווית, סכום ריבועי הניצבים שווה לריבוע היתר.</p>
+<svg class="triangle" viewBox="0 0 300 210" role="img" aria-label="Прямоугольный треугольник со сторонами 3, 4 и 5">
+<path d="M51 170 H249 L51 22 Z" fill="#eef3fb" stroke="#273950" stroke-width="3" stroke-linejoin="round"/>
+<path d="M51 153 H68 V170" fill="none" stroke="#273950" stroke-width="2"/>
+<text x="36" y="104" text-anchor="end">3</text><text x="150" y="195" text-anchor="middle">4</text><text x="162" y="91" text-anchor="middle">5</text>
+</svg>
+<div class="formula">a² + b² = c²</div>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Русский</th><th scope="col"><bdi lang="he">עברית</bdi></th></tr></thead><tbody><tr><th scope="row">Катеты</th><td><bdi lang="he" dir="rtl">ניצבים</bdi></td></tr>
+<tr><th scope="row">Гипотенуза</th><td><bdi lang="he" dir="rtl">יתר</bdi></td></tr>
+<tr><th scope="row">Квадрат числа</th><td><bdi lang="he" dir="rtl">ריבוע של מספר</bdi></td></tr>
+<tr><th scope="row">Квадратный корень</th><td><bdi lang="he" dir="rtl">שורש ריבועי</bdi></td></tr>
+<tr><th scope="row">Прямой угол</th><td><bdi lang="he" dir="rtl">זווית ישרה</bdi></td></tr></tbody></table></div>
+<h3>Пример <bdi lang="he">דוגמה</bdi></h3>
+<p>Найдите гипотенузу.</p>
+<p class="he" lang="he" dir="rtl">מצאו את אורך היתר.</p>
+<div class="formula">3² + 4² = x²<br>9 + 16 = x²<br>x = √25 = 5</div>
+<h3>Задания <bdi lang="he">תרגילים</bdi></h3>
+<p>Найдите длину неизвестной стороны.</p>
+<p class="he" lang="he" dir="rtl">מצאו את אורך הצלע החסרה.</p>
+<div class="exercises"><article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 1</bdi></h4><svg viewBox="0 0 220 150" role="img" aria-label="a = 3, b = 4, c = x"><path d="M45 115 H174 L45 26 Z" fill="#eef3fb" stroke="#273950" stroke-width="2.5"/><path d="M45 102 H58 V115" fill="none" stroke="#273950" stroke-width="1.5"/><text x="34" y="76" text-anchor="end">3</text><text x="110" y="140" text-anchor="middle">4</text><text x="118" y="61">x</text></svg><p>x = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 2</bdi></h4><svg viewBox="0 0 220 150" role="img" aria-label="a = 5, b = 12, c = x"><path d="M45 115 H174 L45 26 Z" fill="#eef3fb" stroke="#273950" stroke-width="2.5"/><path d="M45 102 H58 V115" fill="none" stroke="#273950" stroke-width="1.5"/><text x="34" y="76" text-anchor="end">5</text><text x="110" y="140" text-anchor="middle">12</text><text x="118" y="61">x</text></svg><p>x = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 3</bdi></h4><svg viewBox="0 0 220 150" role="img" aria-label="a = 8, b = 15, c = x"><path d="M45 115 H174 L45 26 Z" fill="#eef3fb" stroke="#273950" stroke-width="2.5"/><path d="M45 102 H58 V115" fill="none" stroke="#273950" stroke-width="1.5"/><text x="34" y="76" text-anchor="end">8</text><text x="110" y="140" text-anchor="middle">15</text><text x="118" y="61">x</text></svg><p>x = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 4</bdi></h4><svg viewBox="0 0 220 150" role="img" aria-label="a = x, b = 8, c = 10"><path d="M45 115 H174 L45 26 Z" fill="#eef3fb" stroke="#273950" stroke-width="2.5"/><path d="M45 102 H58 V115" fill="none" stroke="#273950" stroke-width="1.5"/><text x="34" y="76" text-anchor="end">x</text><text x="110" y="140" text-anchor="middle">8</text><text x="118" y="61">10</text></svg><p>x = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 5</bdi></h4><svg viewBox="0 0 220 150" role="img" aria-label="a = 7, b = x, c = 25"><path d="M45 115 H174 L45 26 Z" fill="#eef3fb" stroke="#273950" stroke-width="2.5"/><path d="M45 102 H58 V115" fill="none" stroke="#273950" stroke-width="1.5"/><text x="34" y="76" text-anchor="end">7</text><text x="110" y="140" text-anchor="middle">x</text><text x="118" y="61">25</text></svg><p>x = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 6</bdi></h4><svg viewBox="0 0 220 150" role="img" aria-label="a = x, b = 12, c = 15"><path d="M45 115 H174 L45 26 Z" fill="#eef3fb" stroke="#273950" stroke-width="2.5"/><path d="M45 102 H58 V115" fill="none" stroke="#273950" stroke-width="1.5"/><text x="34" y="76" text-anchor="end">x</text><text x="110" y="140" text-anchor="middle">12</text><text x="118" y="61">15</text></svg><p>x = ?</p></article></div>
+</section>
+
+<section id="ratios">
+<h2>2. Связь синуса, косинуса и теоремы Пифагора <span lang="he" dir="rtl">הקשר בין סינוס, קוסינוס ומשפט פיתגורס</span></h2>
+<p>Представим прямоугольный треугольник, гипотенуза которого равна <strong>1</strong>.</p>
+<p class="he" lang="he" dir="rtl">נתבונן במשולש ישר זווית שאורך היתר שלו הוא 1.</p>
+<svg class="triangle" viewBox="0 0 320 204" role="img" aria-label="Угол α, прилежащий катет b, противолежащий катет a и гипотенуза 1">
+<path d="M40 166 H250 V8.5 Z" fill="#f1f5fa"/><path d="M40 166 H250" stroke="#2457ce" stroke-width="4"/><path d="M250 166 V8.5" stroke="#087a4c" stroke-width="4"/><path d="M40 166 L250 8.5" stroke="#d82838" stroke-width="4"/><path d="M233 166 V149 H250 M76 166 A36 36 0 0 0 68.8 144.4" fill="none" stroke="#a85700" stroke-width="2"/>
+<text x="83" y="154">α</text><text x="143" y="189" fill="#2457ce">b</text><text x="262" y="102" fill="#087a4c">a</text><text x="136" y="89" fill="#d82838">1</text>
+</svg>
+<div class="formula">sin α = a / 1 = a<br>cos α = b / 1 = b</div>
+<p>Получается, что при гипотенузе, равной 1, длины катетов равны синусу и косинусу угла.</p>
+<p class="he" lang="he" dir="rtl">כאשר אורך היתר הוא 1, אורכי הניצבים שווים לסינוס ולקוסינוס של הזווית.</p>
+<p>Применяем теорему Пифагора.</p>
+<p class="he" lang="he" dir="rtl">נשתמש במשפט פיתגורס.</p>
+<div class="formula">(sin α)² + (cos α)² = 1²<br>sin² α + cos² α = 1</div>
+<p>Основное тригонометрическое тождество</p>
+<p class="he" lang="he" dir="rtl">הזהות הטריגונומטרית הבסיסית</p>
+<h3>Пример <bdi lang="he">דוגמה</bdi></h3>
+<p>Пусть <bdi>α</bdi> — острый угол и <bdi class="math">sin α = 0.6</bdi>. Найдём косинус.</p>
+<p class="he" lang="he" dir="rtl">נתון ש־<bdi>α</bdi> היא זווית חדה ו־<bdi class="math">sin α = 0.6</bdi>. נמצא את הקוסינוס.</p>
+<div class="formula">0.6² + cos² α = 1<br>cos² α = 0.64<br>cos α = √0.64 = 0.8</div>
+<h3>Задания <bdi lang="he">תרגילים</bdi></h3>
+<p>Во всех заданиях угол α острый.</p>
+<p class="he" lang="he" dir="rtl">בכל התרגילים הזווית α היא זווית חדה.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">№</th><th scope="col">Дано · <bdi lang="he">נתון</bdi></th><th scope="col">Найти · <bdi lang="he">מצאו</bdi></th></tr></thead><tbody><tr><th scope="row">7</th><td>sin α = 0.8</td><td>cos α</td></tr>
+<tr><th scope="row">8</th><td>cos α = 0.6</td><td>sin α</td></tr>
+<tr><th scope="row">9</th><td>sin α = 0.5</td><td>cos α</td></tr>
+<tr><th scope="row">10</th><td>cos α = 0.28</td><td>sin α</td></tr>
+<tr><th scope="row">11</th><td>sin α = 5/13</td><td>cos α</td></tr>
+<tr><th scope="row">12</th><td>cos α = 12/13</td><td>sin α</td></tr></tbody></table></div>
+</section>
+
+<section id="unit-circle">
+<h2>3. Тригонометрическая окружность <span lang="he" dir="rtl">מעגל היחידה</span></h2>
+<p>Тригонометрическая окружность — это окружность с центром в начале координат и радиусом, равным 1.</p>
+<p class="he" lang="he" dir="rtl">מעגל היחידה הוא מעגל שמרכזו בראשית הצירים והרדיוס שלו שווה ל־1.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Русский</th><th scope="col"><bdi lang="he">עברית</bdi></th></tr></thead><tbody><tr><th scope="row">Единичная окружность</th><td><bdi lang="he" dir="rtl">מעגל היחידה</bdi></td></tr>
+<tr><th scope="row">Радиус</th><td><bdi lang="he" dir="rtl">רדיוס</bdi></td></tr>
+<tr><th scope="row">Центр окружности</th><td><bdi lang="he" dir="rtl">מרכז המעגל</bdi></td></tr>
+<tr><th scope="row">Ось X</th><td><bdi lang="he" dir="rtl">ציר X</bdi></td></tr>
+<tr><th scope="row">Ось Y</th><td><bdi lang="he" dir="rtl">ציר Y</bdi></td></tr>
+<tr><th scope="row">Координаты</th><td><bdi lang="he" dir="rtl">שיעורי נקודה</bdi></td></tr>
+<tr><th scope="row">Начало координат</th><td><bdi lang="he" dir="rtl">ראשית הצירים</bdi></td></tr>
+<tr><th scope="row">Против часовой стрелки</th><td><bdi lang="he" dir="rtl">נגד כיוון השעון</bdi></td></tr></tbody></table></div>
+</section>
+<section id="circle">
+<h2>4. Как связаны окружность, синус и косинус? <span lang="he" dir="rtl">מה הקשר בין המעגל, הסינוס והקוסינוס?</span></h2>
+<p>Проведём радиус под углом α к положительному направлению оси X и построим прямоугольный треугольник.</p>
+<p class="he" lang="he" dir="rtl">נעביר רדיוס שיוצר זווית α עם הכיוון החיובי של ציר X ונבנה משולש ישר זווית.</p>
+<svg id="diagram" class="diagram" viewBox="0 0 600 600" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">Единичная окружность: красный радиус, синий косинус и зелёный синус</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#253042"/></marker></defs>
+<circle cx="300" cy="300" r="212" fill="white" stroke="#69707a" stroke-width="2.6"/>
+<g fill="none" stroke="#535d6a" stroke-width="1.8" marker-end="url(#arrow)"><path d="M30 300 H570"/><path d="M300 570 V30"/></g>
+<g fill="#182132" font-size="20"><text x="578" y="290">x</text><text x="310" y="33">y</text><text x="76" y="326" text-anchor="end">−1</text><text x="521" y="326">1</text><text x="284" y="80" text-anchor="end">1</text><text x="310" y="536">−1</text></g>
+<path id="triangle-fill" fill="#2457ce" opacity=".065"/>
+<path id="cosine" stroke="#2457ce" stroke-width="6"/>
+<path id="sine" stroke="#087a4c" stroke-width="6"/>
+<path id="radius" stroke="#d82838" stroke-width="5"/>
+<path id="arc" stroke="#bf6900" stroke-width="3" fill="none"/>
+<circle id="point" r="8" fill="#d82838"/>
+<g font-size="20" font-weight="650" paint-order="stroke" stroke="white" stroke-width="4" stroke-linejoin="round">
+<text id="point-label" fill="#182132">P</text><text id="cos-label" text-anchor="middle" fill="#2457ce">cos α</text><text id="sin-label" fill="#087a4c">sin α</text><text id="angle-label" text-anchor="middle" fill="#a85700"></text>
+</g>
+</svg>
+<div class="controls">
+<div class="angle-row"><label for="angle">Угол α · <bdi lang="he">זווית</bdi></label><output id="angle-value" for="angle">69°</output></div>
+<input type="range" id="angle" min="0" max="360" step="1" value="69">
+<div class="presets" aria-label="Быстрый выбор угла">
+<button type="button" data-angle="0">0°</button><button type="button" data-angle="30">30°</button><button type="button" data-angle="45">45°</button><button type="button" data-angle="60">60°</button><button type="button" data-angle="90">90°</button><button type="button" data-angle="180">180°</button><button type="button" data-angle="270">270°</button><button type="button" data-angle="360">360°</button>
+</div>
+<div class="readout">
+<output id="cos-value" class="cos" for="angle">cos α = 0.358</output><output id="sin-value" class="sin" for="angle">sin α = 0.934</output>
+</div>
+<output id="point-value" class="point-value" for="angle">P = (0.358; 0.934)</output>
+<p>Изменяйте угол и наблюдайте за координатами точки. Красную точку можно перетаскивать.</p>
+<p class="he" lang="he" dir="rtl">שנו את הזווית והתבוננו בשיעורי הנקודה. אפשר לגרור את הנקודה האדומה.</p>
+</div>
+<h3>Главное правило <bdi lang="he" dir="rtl">הכלל העיקרי</bdi></h3>
+<ul>
+<li>Косинус — координата X. <bdi lang="he" dir="rtl">קוסינוס הוא שיעור ה־X.</bdi></li>
+<li>Синус — координата Y. <bdi lang="he" dir="rtl">סינוס הוא שיעור ה־Y.</bdi></li>
+</ul>
+<div class="formula">P = (cos α; sin α)</div>
+<p>Из теоремы Пифагора также получаем уравнение единичной окружности.</p>
+<p class="he" lang="he" dir="rtl">ממשפט פיתגורס מקבלים גם את משוואת מעגל היחידה.</p>
+<div class="formula">x² + y² = 1</div>
+</section>
+
+<section id="values">
+<h2>5. Основные углы <span lang="he" dir="rtl">זוויות בסיסיות</span></h2>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">α</th><th scope="col">cos α (x)</th><th scope="col">sin α (y)</th></tr></thead><tbody><tr><th scope="row">0°</th><td>1</td><td>0</td></tr>
+<tr><th scope="row">30°</th><td>√3/2</td><td>1/2</td></tr>
+<tr><th scope="row">45°</th><td>√2/2</td><td>√2/2</td></tr>
+<tr><th scope="row">60°</th><td>1/2</td><td>√3/2</td></tr>
+<tr><th scope="row">90°</th><td>0</td><td>1</td></tr>
+<tr><th scope="row">180°</th><td>−1</td><td>0</td></tr>
+<tr><th scope="row">270°</th><td>0</td><td>−1</td></tr>
+<tr><th scope="row">360°</th><td>1</td><td>0</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>6. Четыре четверти <span lang="he" dir="rtl">ארבעת הרביעים</span></h2>
+<p>Синус и косинус могут быть не только положительными, но и отрицательными.</p>
+<p class="he" lang="he" dir="rtl">סינוס וקוסינוס יכולים להיות חיוביים וגם שליליים.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Четверть · <bdi lang="he">רביע</bdi></th><th scope="col">Углы · <bdi lang="he">זוויות</bdi></th><th scope="col">sin</th><th scope="col">cos</th></tr></thead><tbody><tr><th scope="row">I</th><td>0°–90°</td><td>+</td><td>+</td></tr>
+<tr><th scope="row">II</th><td>90°–180°</td><td>+</td><td>−</td></tr>
+<tr><th scope="row">III</th><td>180°–270°</td><td>−</td><td>−</td></tr>
+<tr><th scope="row">IV</th><td>270°–360°</td><td>−</td><td>+</td></tr></tbody></table></div>
+<p>Граничные углы рассматриваются отдельно.</p>
+<p class="he" lang="he" dir="rtl">הזוויות שעל הצירים נבדקות בנפרד.</p>
+</section>
+
+<section id="practice">
+<h2>7. Задания на тригонометрическую окружность <span lang="he" dir="rtl">תרגילים על מעגל היחידה</span></h2>
+<h3>Определите синус и косинус по рисунку</h3>
+<p class="he" lang="he" dir="rtl">מצאו את הסינוס והקוסינוס לפי השרטוט.</p>
+<div class="exercises"><article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 13</bdi></h4><svg viewBox="0 0 214 185" role="img" aria-label="P(1, 0)"><circle cx="106" cy="94" r="65" fill="white" stroke="#657183" stroke-width="2"/><path d="M16 94 H194 M106 175 V13" stroke="#535d6a"/><path d="M106 94 H171" stroke="#2457ce" stroke-width="4"/><path d="M171 94 V94" stroke="#087a4c" stroke-width="4"/><path d="M106 94 L171 94" stroke="#d82838" stroke-width="3"/><circle cx="171" cy="94" r="4.5" fill="#d82838"/><text x="161" y="83" text-anchor="end" paint-order="stroke" stroke="white" stroke-width="4">P(1; 0)</text><text x="198" y="89">x</text><text x="111" y="18">y</text></svg><p>sin α = ? &nbsp; cos α = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 14</bdi></h4><svg viewBox="0 0 214 185" role="img" aria-label="P(0, 1)"><circle cx="106" cy="94" r="65" fill="white" stroke="#657183" stroke-width="2"/><path d="M16 94 H194 M106 175 V13" stroke="#535d6a"/><path d="M106 94 H106" stroke="#2457ce" stroke-width="4"/><path d="M106 94 V29" stroke="#087a4c" stroke-width="4"/><path d="M106 94 L106 29" stroke="#d82838" stroke-width="3"/><circle cx="106" cy="29" r="4.5" fill="#d82838"/><text x="116" y="21" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="4">P(0; 1)</text><text x="198" y="89">x</text><text x="111" y="18">y</text></svg><p>sin α = ? &nbsp; cos α = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 15</bdi></h4><svg viewBox="0 0 214 185" role="img" aria-label="P(−1, 0)"><circle cx="106" cy="94" r="65" fill="white" stroke="#657183" stroke-width="2"/><path d="M16 94 H194 M106 175 V13" stroke="#535d6a"/><path d="M106 94 H41" stroke="#2457ce" stroke-width="4"/><path d="M41 94 V94" stroke="#087a4c" stroke-width="4"/><path d="M106 94 L41 94" stroke="#d82838" stroke-width="3"/><circle cx="41" cy="94" r="4.5" fill="#d82838"/><text x="51" y="83" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="4">P(−1; 0)</text><text x="198" y="89">x</text><text x="111" y="18">y</text></svg><p>sin α = ? &nbsp; cos α = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 16</bdi></h4><svg viewBox="0 0 214 185" role="img" aria-label="P(0, −1)"><circle cx="106" cy="94" r="65" fill="white" stroke="#657183" stroke-width="2"/><path d="M16 94 H194 M106 175 V13" stroke="#535d6a"/><path d="M106 94 H106" stroke="#2457ce" stroke-width="4"/><path d="M106 94 V159" stroke="#087a4c" stroke-width="4"/><path d="M106 94 L106 159" stroke="#d82838" stroke-width="3"/><circle cx="106" cy="159" r="4.5" fill="#d82838"/><text x="116" y="148" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="4">P(0; −1)</text><text x="198" y="89">x</text><text x="111" y="18">y</text></svg><p>sin α = ? &nbsp; cos α = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 17</bdi></h4><svg viewBox="0 0 214 185" role="img" aria-label="P(−0.6, 0.8)"><circle cx="106" cy="94" r="65" fill="white" stroke="#657183" stroke-width="2"/><path d="M16 94 H194 M106 175 V13" stroke="#535d6a"/><path d="M106 94 H67" stroke="#2457ce" stroke-width="4"/><path d="M67 94 V42" stroke="#087a4c" stroke-width="4"/><path d="M106 94 L67 42" stroke="#d82838" stroke-width="3"/><circle cx="67" cy="42" r="4.5" fill="#d82838"/><text x="77" y="34" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="4">P(−0.6; 0.8)</text><text x="198" y="89">x</text><text x="111" y="18">y</text></svg><p>sin α = ? &nbsp; cos α = ?</p></article>
+<article class="exercise"><h4><bdi lang="he" dir="rtl">תרגיל 18</bdi></h4><svg viewBox="0 0 214 185" role="img" aria-label="P(0.8, −0.6)"><circle cx="106" cy="94" r="65" fill="white" stroke="#657183" stroke-width="2"/><path d="M16 94 H194 M106 175 V13" stroke="#535d6a"/><path d="M106 94 H158" stroke="#2457ce" stroke-width="4"/><path d="M158 94 V133" stroke="#087a4c" stroke-width="4"/><path d="M106 94 L158 133" stroke="#d82838" stroke-width="3"/><circle cx="158" cy="133" r="4.5" fill="#d82838"/><text x="148" y="122" text-anchor="end" paint-order="stroke" stroke="white" stroke-width="4">P(0.8; −0.6)</text><text x="198" y="89">x</text><text x="111" y="18">y</text></svg><p>sin α = ? &nbsp; cos α = ?</p></article></div>
+<h3>Определите знаки синуса и косинуса</h3>
+<p class="he" lang="he" dir="rtl">קבעו את סימני הסינוס והקוסינוס.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Угол · <bdi lang="he">זווית</bdi></th><th scope="col">sin α</th><th scope="col">cos α</th></tr></thead><tbody><tr><th scope="row">110°</th><td><div class="sign-buttons" role="group" aria-label="sin 110°" data-sign="+"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td><td><div class="sign-buttons" role="group" aria-label="cos 110°" data-sign="−"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td></tr>
+<tr><th scope="row">230°</th><td><div class="sign-buttons" role="group" aria-label="sin 230°" data-sign="−"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td><td><div class="sign-buttons" role="group" aria-label="cos 230°" data-sign="−"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td></tr>
+<tr><th scope="row">310°</th><td><div class="sign-buttons" role="group" aria-label="sin 310°" data-sign="−"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td><td><div class="sign-buttons" role="group" aria-label="cos 310°" data-sign="+"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td></tr>
+<tr><th scope="row">70°</th><td><div class="sign-buttons" role="group" aria-label="sin 70°" data-sign="+"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td><td><div class="sign-buttons" role="group" aria-label="cos 70°" data-sign="+"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td></tr>
+<tr><th scope="row">160°</th><td><div class="sign-buttons" role="group" aria-label="sin 160°" data-sign="+"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td><td><div class="sign-buttons" role="group" aria-label="cos 160°" data-sign="−"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td></tr>
+<tr><th scope="row">280°</th><td><div class="sign-buttons" role="group" aria-label="sin 280°" data-sign="−"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td><td><div class="sign-buttons" role="group" aria-label="cos 280°" data-sign="+"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td></tr>
+<tr><th scope="row">190°</th><td><div class="sign-buttons" role="group" aria-label="sin 190°" data-sign="−"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td><td><div class="sign-buttons" role="group" aria-label="cos 190°" data-sign="−"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td></tr>
+<tr><th scope="row">350°</th><td><div class="sign-buttons" role="group" aria-label="sin 350°" data-sign="−"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td><td><div class="sign-buttons" role="group" aria-label="cos 350°" data-sign="+"><button type="button" aria-pressed="false">+</button><button type="button" aria-pressed="false">−</button><output aria-live="polite"></output></div></td></tr></tbody></table></div>
+<p>Выберите знаки. Ответы проверяются автоматически.</p>
+<p class="he" lang="he" dir="rtl">בחרו את הסימנים. התשובות נבדקות אוטומטית.</p>
+<details><summary>Показать ответы для преподавателя · <bdi lang="he">תשובות למורה</bdi></summary>
+<div class="answer-columns">
+<ol start="1"><li>x = 5</li><li>x = 13</li><li>x = 17</li><li>x = 6</li><li>x = 24</li><li>x = 9</li></ol>
+<ol start="7"><li>cos α = 0.6</li><li>sin α = 0.8</li><li>cos α = √3/2</li><li>sin α = 0.96</li><li>cos α = 12/13</li><li>sin α = 5/13</li></ol>
+<ol start="13"><li>sin α = 0, cos α = 1</li><li>sin α = 1, cos α = 0</li><li>sin α = 0, cos α = −1</li><li>sin α = −1, cos α = 0</li><li>sin α = 0.8, cos α = −0.6</li><li>sin α = −0.6, cos α = 0.8</li></ol>
+</div>
+</details>
+</section>
+</main>
+<script>
+"use strict";
+const center = 300;
+const radius = 212;
+const byId = id => document.getElementById(id);
+const diagram = byId("diagram");
+const slider = byId("angle");
+const point = byId("point");
+const controls = [...document.querySelectorAll("[data-angle]")];
+
+function place(element, x, y) {
+  element.setAttribute("x", x);
+  element.setAttribute("y", y);
+}
+
+function displayNumber(value) {
+  const rounded = Math.round(value * 1000) / 1000;
+  return String(rounded).replace("-", "−");
+}
+
+function vertex(angle, distance) {
+  return [center + Math.cos(angle) * distance, center - Math.sin(angle) * distance];
+}
+
+function setAngle(degrees) {
+  slider.value = degrees;
+  const angle = degrees * Math.PI / 180;
+  const cosine = Math.cos(angle);
+  const sine = Math.sin(angle);
+  const [x, y] = vertex(angle, radius);
+  const origin = center + " " + center;
+  byId("triangle-fill").setAttribute("d", "M" + origin + " H" + x + " V" + y + " Z");
+  byId("cosine").setAttribute("d", "M" + origin + " H" + x);
+  byId("sine").setAttribute("d", "M" + x + " " + center + " V" + y);
+  byId("radius").setAttribute("d", "M" + origin + " L" + x + " " + y);
+  point.setAttribute("cx", x);
+  point.setAttribute("cy", y);
+  const labelX = x + (cosine < -.15 ? -25 : 13);
+  const labelY = y + (sine < -.94 ? 28 : -13);
+  place(byId("point-label"), labelX, labelY);
+  place(byId("cos-label"), (center + x) / 2, center + (sine < -.05 ? -14 : 33));
+  place(byId("sin-label"), x + (cosine < -.35 ? -68 : 12), (center + y) / 2);
+  byId("cos-label").style.visibility = Math.abs(cosine) < .18 ? "hidden" : "visible";
+  byId("sin-label").style.visibility = Math.abs(sine) < .18 ? "hidden" : "visible";
+
+  const arcRadius = 48;
+  const [arcX, arcY] = vertex(angle, arcRadius);
+  let path = "";
+  if (degrees === 360) {
+    path = "M348 300 A48 48 0 0 0 252 300 A48 48 0 0 0 348 300";
+  } else if (degrees > 0) {
+    path = "M348 300 A48 48 0 " + Number(degrees > 180) + " 0 " + arcX + " " + arcY;
+  }
+  byId("arc").setAttribute("d", path);
+  const [angleX, angleY] = vertex(Math.max(angle / 2, .25), 82);
+  place(byId("angle-label"), angleX, angleY + 6);
+  byId("angle-label").textContent = degrees + "°";
+  byId("angle-value").textContent = degrees + "°";
+  slider.setAttribute("aria-valuetext", degrees + "°");
+  byId("sin-value").textContent = "sin α = y = " + displayNumber(sine);
+  byId("cos-value").textContent = "cos α = x = " + displayNumber(cosine);
+  byId("point-value").textContent = "P = (" + displayNumber(cosine) + "; " + displayNumber(sine) + ")";
+  for (const button of controls) {
+    button.setAttribute("aria-pressed", Number(button.dataset.angle) === degrees);
+  }
+}
+
+slider.addEventListener("input", () => setAngle(slider.valueAsNumber));
+for (const button of controls) {
+  button.addEventListener("click", () => setAngle(Number(button.dataset.angle)));
+}
+
+point.style.cursor = "grab";
+point.style.touchAction = "none";
+point.addEventListener("pointerdown", event => {
+  if (event.button === 0) point.setPointerCapture(event.pointerId);
+});
+point.addEventListener("pointermove", event => {
+  if (!point.hasPointerCapture(event.pointerId)) return;
+  const matrix = diagram.getScreenCTM();
+  if (!matrix) return;
+  const position = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+  const angle = Math.atan2(center - position.y, position.x - center) * 180 / Math.PI;
+  setAngle(Math.round((angle + 360) % 360));
+});
+
+for (const group of document.querySelectorAll("[data-sign]")) {
+  const feedback = group.querySelector("output");
+  const buttons = [...group.querySelectorAll("button")];
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const correct = button.textContent === group.dataset.sign;
+      for (const choice of buttons) {
+        choice.setAttribute("aria-pressed", choice === button);
+      }
+      feedback.textContent = correct ? "✓" : "✗";
+      feedback.style.color = correct ? "var(--green)" : "var(--red)";
+      feedback.setAttribute("aria-label", correct ? "Верно · נכון" : "Попробуй ещё · נסו שוב");
+    });
+  }
+}
+
+setAngle(slider.valueAsNumber);
+</script>
+</body>
+</html>
